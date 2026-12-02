@@ -1,11 +1,9 @@
-# proposta-drt
+# orcamento-mauren
 
-Proposta comercial da Enxerga em formato de site. Publicado em https://proposta-drt.enxerga.net (não indexado).
+Proposta comercial da Enxerga em formato de site: posicionamento de marca e identidade visual para Mauren Ziak, médica psiquiatra. Publicado em https://lucaserbano.github.io/orcamento-mauren/ (não indexado).
 
 ## Publicar
-1. GitHub → Settings → Pages → Deploy from a branch → `main` / `(root)`.
-2. Custom domain: `proposta-drt.enxerga.net` → marcar "Enforce HTTPS".
-3. DNS do enxerga.net: `CNAME proposta-drt → lucaserbano.github.io`.
+GitHub → Settings → Pages → Deploy from a branch → `main` / `(root)`.
 
 ## Valores
-Os valores ficam em `assets/js/pacote.js`. Testes: `node --test`.
+Os valores dos pacotes ficam em `assets/js/pacote.js` (e o texto dos cards em `index.html`). Testes: `node --test`.

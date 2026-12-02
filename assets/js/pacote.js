@@ -3,17 +3,13 @@
 (function (root) {
   'use strict';
 
-  var ENTREGAVEIS = 3660;
-  var PACOTE_COMPLETO = 6900;
   var WA_NUMERO = '5541999837301';
-  var MSG_GERAL = 'Olá, Lucas! Vi a proposta de identidade visual para o evento de DRT e gostaria de conversar.';
+  var MSG_GERAL = 'Olá, Lucas! Vi a proposta de posicionamento de marca e identidade visual e gostaria de conversar.';
 
-  var OPCIONAIS = [
-    { id: 'site', curto: 'Website responsivo', nome: 'Criação de website responsivo (inscrições no evento)', valor: 1050 },
-    { id: 'bio', curto: 'Bio do Instagram', nome: 'Criação e organização de bio do perfil no Instagram', valor: 75 },
-    { id: 'posts9', curto: '9 postagens (pré-evento)', nome: 'Pacote de 9 postagens para feed do Instagram (copywriting e design)', valor: 975 },
-    { id: 'foto', curto: 'Cobertura fotográfica', nome: 'Cobertura fotográfica do evento (3 períodos = 1,5 dia), com edição em tempo real', valor: 1800 },
-    { id: 'posts3', curto: '3 postagens (pós-evento)', nome: 'Pacote de 3 postagens para feed do Instagram (pós-evento)', valor: 325 }
+  var PACOTES = [
+    { id: 'marca', curto: 'Marca e identidade visual', nome: 'Gestão de Marca (branding) e Identidade Visual', valor: 3660 },
+    { id: 'foto', curto: 'Ensaio fotográfico', nome: 'Ensaio fotográfico', valor: 650 },
+    { id: 'site', curto: 'Website', nome: 'Criação de website', valor: 1050 }
   ];
 
   function formatar(valor) {
@@ -21,27 +17,23 @@
   }
 
   function calcular(ids) {
-    var marcados = OPCIONAIS.filter(function (o) { return ids.indexOf(o.id) !== -1; });
-    var cheio = marcados.reduce(function (soma, o) { return soma + o.valor; }, ENTREGAVEIS);
-    var completo = marcados.length === OPCIONAIS.length;
+    var marcados = PACOTES.filter(function (p) { return ids.indexOf(p.id) !== -1; });
     return {
       marcados: marcados,
-      cheio: cheio,
-      total: completo ? PACOTE_COMPLETO : cheio,
-      completo: completo,
-      faltam: OPCIONAIS.length - marcados.length
+      total: marcados.reduce(function (soma, p) { return soma + p.valor; }, 0),
+      vazio: marcados.length === 0
     };
   }
 
   function mensagem(ids) {
     var r = calcular(ids);
+    if (r.vazio) return MSG_GERAL;
     var linhas = [
-      'Olá, Lucas! Vi a proposta de identidade visual para o evento de Depressão Resistente ao Tratamento.',
-      'Quero contratar:',
-      '• Entregáveis (' + formatar(ENTREGAVEIS) + ')'
+      'Olá, Lucas! Vi a proposta de posicionamento de marca e identidade visual.',
+      'Quero contratar:'
     ];
-    r.marcados.forEach(function (o) { linhas.push('• ' + o.nome + ' (' + formatar(o.valor) + ')'); });
-    linhas.push('Total: ' + formatar(r.total) + (r.completo ? ' (pacote completo com 12,5% de desconto)' : ''));
+    r.marcados.forEach(function (p) { linhas.push('• ' + p.nome + ' (' + formatar(p.valor) + ')'); });
+    linhas.push('Total: ' + formatar(r.total));
     return linhas.join('\n');
   }
 
@@ -50,11 +42,9 @@
   }
 
   var api = {
-    ENTREGAVEIS: ENTREGAVEIS,
-    PACOTE_COMPLETO: PACOTE_COMPLETO,
     WA_NUMERO: WA_NUMERO,
     MSG_GERAL: MSG_GERAL,
-    OPCIONAIS: OPCIONAIS,
+    PACOTES: PACOTES,
     formatar: formatar,
     calcular: calcular,
     mensagem: mensagem,
