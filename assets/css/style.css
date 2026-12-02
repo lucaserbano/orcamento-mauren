@@ -319,7 +319,8 @@ strong { font-weight: 700; }
 .gantt { --label: 150px; margin-top: var(--space-5); }
 .gantt-cab, .gantt-linha { display: grid; grid-template-columns: var(--label) repeat(6, minmax(0, 1fr)); column-gap: 6px; }
 .gantt-meses .mes { font-size: 12px; letter-spacing: 0.3em; text-transform: uppercase; color: var(--white); font-weight: 400; padding-bottom: var(--space-1); border-bottom: 1px solid #333; }
-.gantt-semanas > span { font-size: 11px; color: #777; padding: var(--space-1) 0 var(--space-2); white-space: nowrap; }
+.gantt-semanas > span { font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--white); font-weight: 400; padding-bottom: var(--space-1); margin-bottom: var(--space-1); border-bottom: 1px solid #333; white-space: nowrap; }
+.gantt-semanas + .gantt-linha { border-top: 0; }
 .gantt-linha { align-items: center; padding: var(--space-2) 0; border-top: 1px solid var(--line); }
 .gantt-rotulo { grid-column: 1; grid-row: 1; font-family: var(--font-head); font-stretch: condensed; font-weight: 900; text-transform: uppercase; font-size: 16px; letter-spacing: 0.04em; }
 .gantt-barra { grid-row: 1; height: 16px; background: var(--c); transform-origin: left; }
@@ -400,7 +401,7 @@ strong { font-weight: 700; }
   .gantt-cab, .gantt-linha { column-gap: 4px; }
   .gantt-rotulo { grid-column: 1 / -1; grid-row: 1; margin-bottom: var(--space-1); font-size: 14px; }
   .gantt-barra { grid-row: 2; height: 12px; }
-  .gantt-meses .mes { letter-spacing: 0.15em; font-size: 11px; }
+  .gantt-semanas > span { letter-spacing: 0.1em; font-size: 11px; }
   .sem-longo { display: none; }
   .sem-curto { display: inline; }
 }
